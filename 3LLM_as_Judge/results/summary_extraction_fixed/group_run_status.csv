@@ -1,0 +1,4 @@
+run_id,group,group_label,n_expected,n_observed,n_model_called_ok,n_rule_applied,n_failed,n_invalid_scores,completion_rate
+openai-api_gpt-5.4-mini_full207_clean_extraction_fixed,g1,Group 1: Code Correctness and Readability,621,621,621,0,0,0,1.0
+openai-api_gpt-5.4-mini_full207_clean_extraction_fixed,g2,Group 2: Executability,621,621,403,218,0,0,1.0
+openai-api_gpt-5.4-mini_full207_clean_extraction_fixed,g3,Group 3: Output Correctness and Quality,621,621,403,218,0,0,1.0

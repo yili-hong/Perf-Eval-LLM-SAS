@@ -1,0 +1,2 @@
+run_id,judge_model,backend,n_tasks,n_candidate_rows,n_group_records_expected,n_group_records_observed,n_model_called_ok,n_rule_applied,n_failed,n_invalid_scores,judge_results_jsonl
+openai-api_gpt-5.4-mini_full207_clean_extraction_fixed,gpt-5.4-mini,openai-api,207,621,1863,1863,1427,436,0,0,results/local_judge/openai-api_gpt-5.4-mini_full207_clean_extraction_fixed.jsonl

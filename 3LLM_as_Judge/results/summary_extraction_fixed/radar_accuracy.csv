@@ -1,0 +1,11 @@
+criterion,criterion_label,group,group_label,mae,percentage_error,accuracy
+Q1,Data/model Structure,g1,Group 1: Code Correctness and Readability,1.5099302200751477,30.198604401502955,69.80139559849704
+Q2,Data/variable Correctness,g1,Group 1: Code Correctness and Readability,1.3843263553408482,27.686527106816968,72.31347289318303
+Q3,Model and Output,g1,Group 1: Code Correctness and Readability,2.1041331186258723,42.08266237251744,57.91733762748256
+Q4,Readability and Structure,g1,Group 1: Code Correctness and Readability,0.725711218464842,14.51422436929684,85.48577563070316
+Q5,Code Conciseness,g1,Group 1: Code Correctness and Readability,0.9237788513150833,18.475577026301664,81.52442297369834
+Q6,Variable/dataset Error,g2,Group 2: Executability,0.536231884057971,10.724637681159418,89.27536231884058
+Q7,Other Error/warning,g2,Group 2: Executability,0.44873859366612984,8.974771873322597,91.0252281266774
+Q8,Output Correctness,g3,Group 3: Output Correctness and Quality,0.5925925925925926,11.851851851851851,88.14814814814815
+Q9,Relevance/conciseness,g3,Group 3: Output Correctness and Quality,0.5668276972624797,11.336553945249594,88.66344605475041
+Q10,Output Redundancy,g3,Group 3: Output Correctness and Quality,0.7316156736446591,14.632313472893182,85.36768652710681

@@ -2,8 +2,7 @@
 # coding: utf-8
 
 
-#This Python script generate Figures 5 and 6 of the paper. 
-#Run 1-Data_plots.r to obtain "ind_mean.csv" and "ind_sd.csv". 
+# Generate Figures 5 and 6 from the files written by 1-Data_plots.r.
 
 import pandas as pd
 import numpy as np
@@ -11,11 +10,7 @@ import matplotlib
 import matplotlib.pyplot as plt
 import seaborn as sns
 from fpdf import FPDF
-# Read CSV file into a DataFrame
-
-
 df = pd.read_csv("ind_mean.csv")   
-# Display the first few rows
 df.set_index("Model", inplace=True)
 print(df.head())
 print(df.shape)
@@ -25,7 +20,6 @@ print('matplotlib: {}'.format(matplotlib.__version__))
 
 
 df1 = pd.read_csv("ind_sd.csv")  
-# Display the first few rows
 df1.set_index("Model", inplace=True)
 print(df1.head())
 print(df1.shape)
@@ -101,17 +95,16 @@ def radar_plot(df_pd, save_path):
     return df_pd
 
 
-#Figure 6: Radar plot of the means of individual criterion scores among three LLMs.
+# Figure 5: mean criterion scores.
 
 
 radar_plot(df_pd = df, save_path = 'mean_radar_ind.pdf')
 
 
-#Figure 7: Radar plot of the SD of individual criterion scores among three LLMs. 
+# Figure 6: SDs of criterion scores.
 
 
 radar_plot(df_pd = df1, save_path = 'sd_radar_ind.pdf')
-
 
 
 

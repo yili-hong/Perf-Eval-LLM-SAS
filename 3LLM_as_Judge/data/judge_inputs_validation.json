@@ -1,0 +1,56 @@
+{
+  "g1": {
+    "candidate_output_missing": 0,
+    "empty_candidate_code": 0,
+    "empty_reference_code": 0,
+    "empty_task_description": 0,
+    "leak_examples_first_20": {
+      "absolute_paths": [],
+      "model_names": [],
+      "source_project_names": []
+    },
+    "prompt_char_lengths": {
+      "max": 34754,
+      "median": 565,
+      "min": 168,
+      "p95": 1430
+    },
+    "row_count": 621
+  },
+  "g2": {
+    "candidate_output_missing": 0,
+    "empty_candidate_code": 0,
+    "empty_reference_code": 0,
+    "empty_task_description": 0,
+    "leak_examples_first_20": {
+      "absolute_paths": [],
+      "model_names": [],
+      "source_project_names": []
+    },
+    "prompt_char_lengths": {
+      "max": 3757692,
+      "median": 5030,
+      "min": 1958,
+      "p95": 10427
+    },
+    "row_count": 621
+  },
+  "g3": {
+    "candidate_output_missing": 218,
+    "empty_candidate_code": 0,
+    "empty_reference_code": 0,
+    "empty_task_description": 0,
+    "leak_examples_first_20": {
+      "absolute_paths": [],
+      "model_names": [],
+      "source_project_names": []
+    },
+    "prompt_char_lengths": {
+      "max": 3887477,
+      "median": 9738,
+      "min": 3368,
+      "p95": 46965
+    },
+    "row_count": 621
+  }
+}

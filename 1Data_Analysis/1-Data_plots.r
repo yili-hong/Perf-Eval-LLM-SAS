@@ -1,43 +1,47 @@
-source("5-Functions.r")
+source("Functions.r")
 
 
-#read in the data and prepare the data format for plotting
+# Read the rating data and prepare it for plotting.
 dat.raw=data.read.raw()
 gg.dat=data.clean(obj=dat.raw)
 
-#save all the invidual ratings to "individual_ratings_all.csv" for rater variability analysis. 
-save.individual.scores(dat=gg.dat$g.uni.dat, filename="individual_ratings_all.csv")
+# Recreate individual_ratings_all.csv if the individual-level file needs to be updated.
+# save.individual.scores(dat=gg.dat$g.uni.dat, filename="individual_ratings_all.csv")
+
+
+save.criterion.scores(dat=gg.dat, filename="criterion_ratings_all.csv")
+
 ################################################################################
 
-#Figure 3 of the paper
+# Figure 3: total scores.
 total.err.bar.plot(dat=gg.dat$ga.dat)
 
 total.hist.plot(dat=gg.dat$ga.dat)
 
 ##############
-#Means scores for groups
+# Group-level means.
 group.mean.summary(dat=gg.dat)
 
 ##########################################
 
-#Figure 4 of the paper
+# Figure 4: group scores.
 
 two.group.bar.err.plot(dat=gg.dat)
 
 
 ########
-#Figures 5 and 6 of the paper
+# Figures 5 and 6: criterion-level means and SDs.
 ######################################################
-#write means to ind_mean.csv
+# Write the criterion-level means to ind_mean.csv.
 ind.crt.mean.std.cmpt(dat=gg.dat, type="mean")
 
-#write sd to ind_sd.csv
+# Write the criterion-level SDs to ind_sd.csv.
 ind.crt.mean.std.cmpt(dat=gg.dat, type="sd")
 
-#go to 2-Radar_plot.py to make radar plots for Figures 5 and 6. 
- 
+# Run 2-Radar_plot.py to make Figures 5 and 6.
+
 #########################################################
-#Figure 7 of the paper
+# Supplementary Figure 1: group-score histograms.
 
 ind.hist.plot(dat=gg.dat$g1a.dat, yvar="C1", bw=1/5, my.xlab="Rating Score (Rescaled to 5)", my.title=gg.dat$gg.crt.names[1], ss=5)
 
@@ -49,7 +53,7 @@ ind.hist.plot(dat=gg.dat$g3a.dat, yvar="C3", bw=1/3, my.xlab="Rating Score (Resc
   
   
 ############################################################
-#Figure 8 of the paper
+# Supplementary Figure 2: criterion-score histograms.
 
 ind.hist.plot(dat=gg.dat$g1a.dat, yvar="C1_1", bw=0.25, my.xlab="Rating Score (Out of 5)", my.title=paste0("Q1: ", gg.dat$crt.names[1]))
   
@@ -72,14 +76,3 @@ ind.hist.plot(dat=gg.dat$g3a.dat, yvar="C3_2", bw=0.25, my.xlab="Rating Score (O
 ind.hist.plot(dat=gg.dat$g3a.dat, yvar="C3_3", bw=0.25, my.xlab="Rating Score (Out of 5)", my.title=paste0("Q10: ", gg.dat$crt.names[10]))
 
 ################################################################################
-
-
-
-
-
-
-
-
- 
-
- 

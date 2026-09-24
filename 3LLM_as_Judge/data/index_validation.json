@@ -1,0 +1,46 @@
+{
+  "author_counts": {
+    "LL": 225,
+    "XS": 216,
+    "YH": 180
+  },
+  "blind_model_counts": {
+    "ModelA": 207,
+    "ModelB": 207,
+    "ModelC": 207
+  },
+  "bundle_counts": {
+    "X": 180,
+    "Y": 216,
+    "Z": 225
+  },
+  "candidate_log_missing": 0,
+  "candidate_lst_missing": 244,
+  "candidate_output_missing": 218,
+  "candidate_pdf_missing": 218,
+  "global_ids_without_three_models": {},
+  "human_pair_mismatches": {
+    "group1_rating.csv": {
+      "human_minus_index": [],
+      "index_minus_human": []
+    },
+    "group2_rating.csv": {
+      "human_minus_index": [],
+      "index_minus_human": []
+    },
+    "group3_rating.csv": {
+      "human_minus_index": [],
+      "index_minus_human": []
+    }
+  },
+  "reference_log_missing": 0,
+  "reference_lst_missing": 27,
+  "reference_pdf_missing": 0,
+  "row_count": 621,
+  "true_model_counts": {
+    "GPT35": 207,
+    "GPT4": 207,
+    "Llama": 207
+  },
+  "unique_global_ids": 207
+}
