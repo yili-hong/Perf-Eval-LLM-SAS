@@ -59,6 +59,22 @@ Derived analysis tables.
 - `metrics_by_criterion.csv`: same metrics by Q1-Q10.
 - `radar_accuracy.csv`: criterion-level accuracy values used in the radar plot.
 
+## `results/bootstrap_analysis/cell_discrepancies.csv`
+
+One row per task, model, and criterion (6,210 rows), used as the source for the
+judge-deviation versus human-rating-SD scatter plot.
+
+- `ID`, `Model`, `Criterion`, `group`: task, generating model, criterion, and
+  criterion group.
+- `human_1`, `human_2`, `human_3`: the three human scores, sorted by rater ID
+  within each criterion. These columns refer to R1--R3 for Group 1, R4--R6
+  for Group 2, and R7--R9 for Group 3.
+- `judge_score`: the judge score, including rule-assigned zeros.
+
+The plot calculates the human mean and sample SD from the three human-score
+columns and plots the absolute judge-minus-human-mean difference against that
+SD. Other columns in this CSV are not used by the plotting script.
+
 ## Main Metrics
 
 - `error = judge_score - human_mean`

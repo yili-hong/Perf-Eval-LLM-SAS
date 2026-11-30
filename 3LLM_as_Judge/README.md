@@ -9,11 +9,13 @@ human raters.
 
 - `data/`: provenance index, judge inputs, and validation summaries.
 - `prompts/`: the three group-specific scoring rubrics.
-- `scripts/`: scripts for rebuilding inputs, running the judge, and summarizing
-  results.
+- `scripts/`: scripts for rebuilding inputs, running the judge, summarizing
+  results, and generating the scatter plot.
 - `results/local_judge/`: raw JSONL judge results.
 - `results/summary_extraction_fixed/`: summary tables and the accuracy radar
   plot.
+- `results/bootstrap_analysis/cell_discrepancies.csv`: cell-level human and
+  judge scores used by the judge-deviation scatter plot.
 
 ## Scoring groups
 
@@ -41,11 +43,11 @@ The corresponding summary files are in
 - `metrics_by_criterion.csv`
 - `human_judge_merged.csv`
 - `radar_accuracy.csv`
-- `radar_accuracy.pdf`
 
 The remaining CSV files in that directory contain the long-format scores and
 run-status summaries used to produce these results. `DATA_DICTIONARY.md`
-describes the fields in the main data and result files.
+describes the fields in the main data and result files. Running the summary
+script also generates `llm_judge_radar_accuracy.pdf` in that directory.
 
 ## Reproduce the summary tables
 
@@ -58,6 +60,32 @@ python3 scripts/summarize_judge_results.py
 This reads the included raw judge result and the human-score data and writes
 the summary CSV files and radar plot to
 `results/summary_extraction_fixed/`.
+
+## Scatterplot of judge deviation and human rating SD
+
+Run from this directory:
+
+```bash
+python3 scripts/plot_judge_deviation.py
+```
+
+This reads the included `results/bootstrap_analysis/cell_discrepancies.csv`.
+The directory name is retained for compatibility with the plotting script;
+reproducing this figure does not require a bootstrap analysis.
+For each task, model, and criterion, the horizontal axis is the sample SD of
+the three human ratings (denominator 2). The vertical axis is the absolute
+difference between the judge score and the mean of those three ratings.
+Each of the ten panels contains 621 observations (207 tasks × 3 models).
+Criteria are plotted separately, without averaging across questions.
+All saved scores are included, including judge scores set to zero by the
+missing-output rule. Darker points result from overlapping observations;
+the plot does not estimate a frequency scale or use jitter.
+
+The script saves `judge_deviation_vs_human_sd.pdf` in `results/rater_discrepancy/`.
+Use `--output-dir /path/to/folder` to save it elsewhere. Figure size, point
+size, color, transparency, and font size can be changed near the top of the
+script. This step uses the saved scores and does not run a bootstrap or call
+the judge API.
 
 ## Rebuild judge inputs
 
@@ -78,11 +106,12 @@ python3 scripts/build_judge_inputs.py
 but a PDF output is present. The included `data/index.csv` uses
 `${RANDOMIZED_ROOT}` as a placeholder in its source paths.
 
-## Run the judge again
+## Resume or rerun the judge
 
 Running the judge again requires an OpenAI-compatible endpoint and an API key.
-The runner can resume an existing JSONL file and skips existing
-`(group, global_id, blind_model)` records.
+The runner resumes an existing JSONL file and skips existing
+`(group, global_id, blind_model)` records. To start a fresh run, use a new
+output path.
 
 ```bash
 python3 scripts/run_local_judge.py \

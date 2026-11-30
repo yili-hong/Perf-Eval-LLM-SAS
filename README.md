@@ -49,7 +49,8 @@ reference for assessing an LLM-as-a-Judge system based on GPT-5.4-mini.
 - **Simulation study:** assessment of the BH, BY, and RSW procedures under
   null and non-null settings as the number of tasks changes.
 - **Automated evaluation:** comparison of GPT-5.4-mini judge scores with
-  criterion-level average human scores.
+  criterion-level average human scores, plus a plot comparing judge deviation
+  with variability among human ratings.
 
 ## Main folders
 
@@ -74,13 +75,14 @@ reference for assessing an LLM-as-a-Judge system based on GPT-5.4-mini.
 ### Part 3 — [`3LLM_as_Judge`](3LLM_as_Judge)
 
 - **Purpose:** examine agreement between automated judge scores and average
-  human scores.
+  human scores, and visualize judge deviation relative to human-rating
+  variability.
 - **Judge setup:** GPT-5.4-mini uses the task, reference SAS code, candidate
   code, and relevant logs or output, together with the same ten-criterion
   rubric used in the human evaluation. The comparison uses criterion-level
   human averages as a reference.
-- **Includes:** prompts, prepared inputs, raw judge responses, and summary
-  tables.
+- **Includes:** prompts, prepared inputs, raw judge responses, summary tables,
+  radar plots, and the judge-deviation versus human-rating-SD scatter plot.
 
 The repository is intended to document the analyses and preserve the main
 inputs and results used in the paper. The original SAS task and output
